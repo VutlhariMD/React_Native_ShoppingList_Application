@@ -31,3 +31,23 @@ export const initialState: ShoppingState = {
   status: null,
   hydrated: false,
 };
+// create a unique id for each item ? why ? Because RN has no built in way to creaate a unique id for each item we add.
+const createId = () =>
+  Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+
+
+export function validate(state: ShoppingState,name: string,quantity: number,ignoreId?: number): string | null {
+
+  const trimmed = name.trim();
+  if (!trimmed) return 'Pleasae enter a name for the item.';
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    return 'Quantity must be a whole number of at least 1.';
+  }
+  const duplicate = state.items.some(
+    (i) => i.id !== ignoreId && i.name.toLowerCase() === trimmed.toLowerCase()
+  );
+  if (duplicate) return `"${trimmed}" is already on the list.`;
+  return null;
+}
+
+//
