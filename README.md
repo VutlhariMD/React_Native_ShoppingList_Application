@@ -23,6 +23,45 @@ React Native (Expo) · TypeScript · Redux Toolkit + React-Redux · AsyncStorage
 ### Prerequisites
 - Node.js 18+ and npm
 - Expo Go app on your phone, or an Android emulator / iOS simulator
+
+
+## Setup
+
+1. Clone the repository and open the folder:
+
+   ```bash
+   git clone <your-repo-url>
+   cd React_Native_ShoppingList_App
+   ```
+  2. Install the dependencies:
+
+   ```bash
+   npm install
+   ```
+
+   If `expo-checkbox` or AsyncStorage are missing, install them with Expo so the versions match your Expo SDK:
+
+   ```bash
+   npx expo install expo-checkbox @react-native-async-storage/async-storage
+   ```
   
-### Installation
+## Running the app
+
+Start the development server:
+
 ```bash
+npx expo start
+```
+
+If your phone and computer are not on the same network, use a tunnel:
+
+```bash
+npx expo start --tunnel
+```
+
+Then open the app:
+
+- **Phone:** scan the QR code shown in the terminal with Expo Go (Android) or the Camera app (iOS).
+- **Android emulator:** press `a` in the terminal.
+- **iOS simulator:** press `i` in the terminal (macOS only).
+- Press `r` in the terminal to reload the app after changes.
