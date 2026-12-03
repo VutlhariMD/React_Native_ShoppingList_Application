@@ -3,8 +3,37 @@ import {Modal, View,Text, TextInput,Pressable, KeyboardAvoidingView, Platform} f
 //KeyboardAvoidingView allows the contents to go up so that the content is not hidden under the keyboard when it is open
 type AddItemProps= {
     visible: boolean;  // if visible is true  the modal opens and closes when visible is false
-    onclose:()=> void;
+    onClose:()=> void;
     onSubmit :(name: string, quantity: number) => void;
 
 }
 
+export default function AddItemModal({visible, onClose, onSubmit}:AddItemProps){
+  const [name, setName] = useState('');
+  const [quantity, setQuantity] = useState('1');
+    
+
+
+    //Clears the information in the field so that the next time we open a modal we dont find information we entered previously
+    const resetForm=() =>{
+        setName('');
+        setQuantity('1');
+    }
+
+    //Closes the modal and resets the form  
+    const handleClose=()=>{
+        resetForm();
+        onClose();
+    }
+
+
+    const handleSubmit = () => {
+    const validItemName= name.trim(); // checks if the name is empty or not, if it is empty it will not submit the form
+    if (!validItemName) return;
+    const qty = parseInt(quantity, 10); //parseInt converts the string to a number, if it is not a number it will return NaN
+    onSubmit(validItemName, Number.isNaN(qty) || qty < 1 ? 1 : qty);
+    resetForm();
+    onClose();
+  };
+
+}
