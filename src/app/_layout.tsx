@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router';
+/*import { Stack } from 'expo-router';
 import { Provider, useSelector } from 'react-redux';
 import { store } from '../store/store';
 import { getItems, saveItems } from '@/store/storage';
@@ -33,4 +33,4 @@ export default function RootLayout() {
       <Stack  screenOptions={{headerShown: false}} />
     </Provider>
   );
-}
+}*/

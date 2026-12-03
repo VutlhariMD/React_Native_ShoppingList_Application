@@ -1,4 +1,4 @@
-import { View, TextInput, Button, FlatList, Text, StyleSheet, SafeAreaView, Pressable } from 'react-native';
+/*import { View, TextInput, Button, FlatList, Text, StyleSheet, SafeAreaView, Pressable } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 //react-redux gives you  a
 import { useState } from 'react';
@@ -14,9 +14,6 @@ export default function HomeScreen() {
 
    const [visible, setVisible] = useState(false);
 
-    const handleAddItem = (name: string, quantity: number) => {
-    dispatch(addItem(name, quantity));
-  };
 
    return (
     <SafeAreaView>
@@ -58,8 +55,16 @@ export default function HomeScreen() {
        <AddItemModal
        visible={visible}
        onClose={() => setVisible(false)}
-       onSubmit={handleAddItem}
+       onSubmit={ha}
+       
+       
        />
+
+
+
+
+
+
     </SafeAreaView>
 
    )
@@ -82,4 +87,4 @@ export default function HomeScreen() {
 
 
 
-}
+}*/

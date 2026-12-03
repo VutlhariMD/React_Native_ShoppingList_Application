@@ -1,0 +1,17 @@
+//Define the types for a group and the items
+
+//shopping List type
+export interface Group{
+   
+    groupId: number;
+    groupName: string;
+    items:  item[];
+}
+// items types under one shopping list
+export interface item {
+    itemId: number;
+    name: string;
+    quantity : number ;
+    purchased: boolean;
+
+}
