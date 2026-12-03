@@ -36,4 +36,11 @@ export default function AddItemModal({visible, onClose, onSubmit}:AddItemProps){
     onClose();
   };
 
+   return (
+
+    <Modal
+    visible={visible}
+    onRequestClose={handleClose}
+    />
+   )
 }
