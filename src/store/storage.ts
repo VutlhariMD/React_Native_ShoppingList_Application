@@ -1,3 +1,5 @@
+/*
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type {Item} from './shoppingSlice';
 
@@ -28,4 +30,4 @@ export async function saveItems(items: Item[]) {
 
 
 
-
+*/
