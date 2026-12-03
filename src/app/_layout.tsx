@@ -30,7 +30,7 @@ function Persistence() {
 export default function RootLayout() {
   return (
     <Provider store={store}>
-      <Stack />
+      <Stack  screenOptions={{headerShown: false}} />
     </Provider>
   );
 }
