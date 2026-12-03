@@ -60,12 +60,6 @@ export default function HomeScreen() {
        onClose={() => setVisible(false)}
        onSubmit={handleAddItem}
        />
-
-
-
-
-
-
     </SafeAreaView>
 
    )

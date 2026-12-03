@@ -8,6 +8,14 @@ export interface Item {
     purchased: boolean;
 }
 
+// This is the Shopping List type
+export interface ShoppingList{
+    id: number;
+    name:string;
+    items : Item[];
+
+}
+
 export interface Status {
     type: 'success' | 'error' | 'loading';
     message: string;
@@ -36,10 +44,10 @@ const createId = () =>
     Date.now() + Math.floor(Math.random() * 1000);
 
 
-export function validate(state: ShoppingState, name: string, quantity: number, ignoreId?: number): string | null {
+export function validateItem(state: ShoppingState, name: string, quantity: number, ignoreId?: number): string | null {
 
     const trimmed = name.trim();
-    if (!trimmed) return 'Pleasae enter a name for the item.';
+    if (!trimmed) return 'Please enter a name for the item.';
     if (!Number.isInteger(quantity) || quantity < 1) {
         return 'Quantity must be a whole number of at least 1.';
     }
@@ -63,7 +71,7 @@ const slice = createSlice({
         addItem: {
             reducer(state, action: PayloadAction<Item>) {
                 const { name, quantity } = action.payload;
-                const error = validate(state, name, quantity);
+                const error = validateItem(state, name, quantity);
                 if (error) {
                     state.status = { type: 'error', message: error };
                     return;
@@ -87,7 +95,7 @@ const slice = createSlice({
                 state.status = { type: 'error', message: 'Item not found.' };
                 return;
             }
-            const error = validate(state, name, quantity, id);
+            const error = validateItem(state, name, quantity, id);
             if (error) {
                 state.status = { type: 'error', message: error };
                 return;
