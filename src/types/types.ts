@@ -15,14 +15,14 @@ export interface item {
     purchased: boolean;
 
 }
-export interface feedback{
+export interface Feedback{
     feedbackType : "success" | "error" | "loading";
     message : string;
 }
 
 export interface ShoppingState {
-    groups: [],
-    status : null,
-    hydrated: false
+    groups: Group[],
+    status : Feedback| null,
+    hydrated: Boolean;
     
 }
