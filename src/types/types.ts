@@ -5,10 +5,10 @@ export interface Group{
    
     groupId: number;
     groupName: string;
-    items:  item[];
+    items:  Item[];
 }
 // items types under one shopping list
-export interface item {
+export interface Item {
     itemId: number;
     name: string;
     quantity : number ;
